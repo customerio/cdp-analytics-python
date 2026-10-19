@@ -1,8 +1,6 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 import unittest
-
-from dateutil.tz import tzutc
 
 from customerio.analytics import utils
 
@@ -11,7 +9,7 @@ class TestUtils(unittest.TestCase):
 
     def test_timezone_utils(self):
         now = datetime.now()
-        utcnow = datetime.now(tz=tzutc())
+        utcnow = datetime.now(tz=timezone.utc)
         self.assertTrue(utils.is_naive(now))
         self.assertFalse(utils.is_naive(utcnow))
 
@@ -51,7 +49,7 @@ class TestUtils(unittest.TestCase):
     def test_clean_with_dates(self):
         dict_with_dates = {
             'birthdate': date(1980, 1, 1),
-            'registration': datetime.utcnow(),
+            'registration': datetime.now(timezone.utc),
         }
         self.assertEqual(dict_with_dates, utils.clean(dict_with_dates))
 

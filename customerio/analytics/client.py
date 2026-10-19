@@ -3,10 +3,8 @@ import json
 import logging
 import numbers
 import queue
-from datetime import datetime
+from datetime import datetime, timezone
 from uuid import uuid4
-
-from dateutil.tz import tzutc
 
 from customerio.analytics.consumer import Consumer, MAX_MSG_SIZE
 from customerio.analytics.request import (
@@ -243,7 +241,7 @@ class Client(object):
         """Push a new `msg` onto the queue, return `(success, msg)`"""
         timestamp = msg['timestamp']
         if timestamp is None:
-            timestamp = datetime.utcnow().replace(tzinfo=tzutc())
+            timestamp = datetime.now(timezone.utc)
         message_id = msg.get('messageId')
         if message_id is None:
             message_id = uuid4()

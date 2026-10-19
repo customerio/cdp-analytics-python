@@ -3,8 +3,7 @@ import logging
 import numbers
 
 from decimal import Decimal
-from datetime import date, datetime
-from dateutil.tz import tzlocal, tzutc
+from datetime import date, datetime, timezone
 
 log = logging.getLogger('customerio')
 
@@ -30,9 +29,9 @@ def guess_timezone(dt):
         if total_seconds(delta) < 5:
             # this was created using datetime.datetime.now()
             # so we are in the local timezone
-            return dt.replace(tzinfo=tzlocal())
+            return dt.astimezone()
         # at this point, the best we can do is guess UTC
-        return dt.replace(tzinfo=tzutc())
+        return dt.replace(tzinfo=timezone.utc)
 
     return dt
 
