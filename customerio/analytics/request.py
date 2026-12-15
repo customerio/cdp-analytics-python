@@ -1,10 +1,9 @@
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from io import BytesIO
 from gzip import GzipFile
 import logging
 import json
 import re
-from dateutil.tz import tzutc
 from requests.auth import AuthBase, HTTPBasicAuth
 from requests import sessions
 
@@ -56,7 +55,7 @@ def post(write_key, host=None, gzip=False, timeout=15, proxies=None, **kwargs):
     """Post the `kwargs` to the API"""
     log = logging.getLogger('customerio')
     body = kwargs
-    body["sentAt"] = datetime.utcnow().replace(tzinfo=tzutc()).isoformat()
+    body["sentAt"] = datetime.now(timezone.utc).isoformat()
     # Keys read from mounted secret files often end in a newline, which
     # http.client rejects with an error that includes the whole key.
     write_key = write_key.strip()
